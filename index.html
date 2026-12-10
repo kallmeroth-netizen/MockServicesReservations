@@ -105,6 +105,14 @@ async function saveInventoryDay(date, label){
   font-style:normal;
   font-display:swap;
 }
+@font-face{
+  font-family:'Caveat';
+  src:url('fonts/Caveat.ttf') format('truetype');
+  font-weight:400 700;
+  font-style:normal;
+  font-display:swap;
+}
+/* Display headings: Futura caps (structural) with TAYA Maya cursive accents (.sc) */
 .tay,
 .hero-title,
 .panel-title,
@@ -115,7 +123,9 @@ async function saveInventoryDay(date, label){
 .inv-day-header,
 .admin-section-title,
 #page-manage h1,
-#page-admin h1{font-family:'TAYAmaya','DM Sans',sans-serif;letter-spacing:-.005em;font-weight:400}
+#page-admin h1{font-family:'Futura Neighborly','DM Sans',sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:.02em}
+/* Cursive accent words inside a headline — the Drops signature */
+.sc{font-family:'Caveat',cursive;text-transform:none;font-weight:600;letter-spacing:0;font-size:1.28em;line-height:.85;color:inherit}
 
 /* ── TOKENS ─────────────────────────────────────────────────────────────── */
 :root{
@@ -509,7 +519,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],input:no
 <!-- NAV -->
 <nav class="top-nav">
   <a class="nav-brand" href="#/welcome" aria-label="Back to home">
-    <img src="https://raw.githubusercontent.com/kallmeroth-netizen/MARKETINGHUB/a5d8cf8a019ba9e6f3d9bc3afb115dca7d42549a/NeighborlyLogo.png" alt="Neighborly" style="height:17px;width:auto;display:block">
+    <img src="assets/neighborly-wordmark-dark.png" alt="Neighborly" style="height:17px;width:auto;display:block">
   </a>
   <div style="display:flex;align-items:center;gap:10px">
     <div class="top-tabs"></div>
@@ -527,7 +537,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],input:no
       <div class="ed-inner">
         <div>
           <p class="kicker" id="welcomeKicker">VIP Preview Event</p>
-          <h1 class="hero-title">Be the<br>first in.</h1>
+          <h1 class="hero-title">Be the<br><span class="sc">first</span> in.</h1>
           <p class="hero-note">Join us for a meal on us as our team gets ready to serve the entire neighborhood.</p>
         </div>
       </div>
@@ -535,7 +545,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],input:no
     <div class="booking-panel">
       <div class="panel-top">
         <p class="kicker" style="color:var(--text3)">Welcome, neighbor</p>
-        <h2 class="panel-title">Save your spot.</h2>
+        <h2 class="panel-title">Save <span class="sc">your</span> spot.</h2>
         <p class="panel-copy">Pick the day, the size of your party, and a time that works — we'll save your seat.</p>
         
       </div>
@@ -563,7 +573,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],input:no
       <div class="ed-inner">
         <div>
           <p class="kicker">VIP Preview Event</p>
-          <h1 class="hero-title">We can't wait<br>to serve you!</h1>
+          <h1 class="hero-title">We can't <span class="sc">wait</span><br>to serve you!</h1>
           <p class="hero-note">Pick the day, the size of your party, and a time that works — we'll save your seat.</p>
         </div>
         <div class="ed-stats" id="liveSummaryCard">
@@ -632,7 +642,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],input:no
       <div class="manage-photo"></div>
       <div class="manage-content">
         <p class="kicker" style="color:var(--text3)">Manage your reservation</p>
-        <h1 style="font-size:clamp(34px,4.2vw,54px);font-weight:400;letter-spacing:-.015em;line-height:.96;margin-bottom:18px">Plans changed?<br>We've got you.</h1>
+        <h1 style="font-size:clamp(34px,4.2vw,54px);font-weight:600;letter-spacing:.02em;line-height:.98;margin-bottom:18px">Plans changed?<br>We've got <span class="sc">you</span>.</h1>
         <label style="display:block;margin-bottom:12px"><span class="f-lbl">Confirmation code</span><input id="manageCode" placeholder="NBRLY-XXXXXX" style="font-family:'DM Mono',monospace;letter-spacing:.06em"></label>
         <label style="display:block;margin-bottom:16px"><span class="f-lbl">Email address</span><input id="manageEmail" type="email" placeholder="you@example.com" onkeydown="if(event.key==='Enter')lookupReservation()"></label>
         <div class="btn-row">
@@ -715,6 +725,14 @@ input[type=text],input[type=email],input[type=tel],input[type=password],input:no
 </section>
 
 </main>
+
+<footer style="border-top:1px solid var(--border);background:var(--bg);padding:20px clamp(16px,3vw,40px)">
+  <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+    <img src="assets/neighborly-wordmark-dark.png" alt="Neighborly" style="height:14px;width:auto;opacity:.85">
+    <span style="font-family:'Futura Neighborly',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:10px;color:var(--text3)">Studio City · Credit &amp; debit only</span>
+    <span style="font-size:11px;color:var(--text3)">© Neighborly</span>
+  </div>
+</footer>
 
 <a href="#" onclick="event.preventDefault();go('admin')" style="position:fixed;bottom:12px;right:16px;font-size:10px;font-weight:500;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;opacity:.28;z-index:50;text-decoration:none;transition:opacity .2s" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='.28'">Team</a>
 <div id="toast" class="toast"></div>
@@ -1024,14 +1042,14 @@ function updateStepUI(){
   document.querySelectorAll('#page-book .choice-grid').forEach(g=>g.classList.remove('locking'));
   document.querySelectorAll('.step').forEach(el=>el.classList.toggle('active',Number(el.dataset.step)===booking.step));
   $('stepNum').textContent=booking.step;
-  const titles=['Choose your day.','Choose your party size.','Choose your time.','Almost there.'];
+  const titles=['Choose <span class="sc">your</span> day.','Choose <span class="sc">your</span> party size.','Choose <span class="sc">your</span> time.','Almost <span class="sc">there</span>.'];
   const copies=[
     'Three days only — lunch or dinner, your call. Pick the one that fits your week.',
     'How many will be joining you?',
     'Times shown are still open for your party.',
     'Review and confirm — we\'ll hold your spot instantly.'
   ];
-  $('stepTitle').textContent=titles[booking.step-1];
+  $('stepTitle').innerHTML=titles[booking.step-1];
   $('stepCopy').textContent=copies[booking.step-1];
   $('progressBars').querySelectorAll('span').forEach((b,i)=>b.classList.toggle('on',i<booking.step));
   renderDateChoices(); renderPartyChoices(); renderTimeChoices(); renderSideSummary(); renderFinalSummary();
@@ -1189,7 +1207,7 @@ function renderConfirmation(id){
   if(!r){ $('confirmContent').innerHTML=`<div class="confirm-eyebrow" style="color:var(--od)">Not found</div><div class="confirm-title">We couldn't find that reservation.</div><div class="btn-row"><button class="btn primary" onclick="go('book')">Book a table</button></div>`; return; }
   $('confirmContent').innerHTML=`
     <div class="confirm-eyebrow">Reservation confirmed</div>
-    <div class="confirm-title">We saved<br>your seat.</div>
+    <div class="confirm-title">We saved<br><span class="sc">your</span> seat.</div>
     <p style="font-size:13.5px;color:var(--text2);line-height:1.6">A confirmation email has been ${emailConnected()?'sent':'logged'} for <strong>${esc(r.email)}</strong>. Save your code to manage this reservation.</p>
     <div class="code-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>${esc(r.code)}</div>
     <div class="sbox">
