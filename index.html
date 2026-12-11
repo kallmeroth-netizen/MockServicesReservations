@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Neighborly — Reservations</title>
+<title>Neighborly Reservations</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/kallmeroth-netizen/MARKETINGHUB/main/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://raw.githubusercontent.com/kallmeroth-netizen/MARKETINGHUB/main/favicon-16.png">
@@ -100,19 +100,26 @@ async function saveInventoryDay(date, label){
 }
 @font-face{
   font-family:'Futura Neighborly';
-  src:url('fonts/FuturaCyrillicDemi.ttf') format('truetype');
+  src:url('fonts/FuturaPTDemi.ttf') format('truetype');
   font-weight:400 700;
   font-style:normal;
   font-display:swap;
 }
 @font-face{
-  font-family:'Caveat';
-  src:url('fonts/Caveat.ttf') format('truetype');
-  font-weight:400 700;
+  font-family:'TAY Amaya';
+  src:url('fonts/TAYAmaya.otf') format('opentype');
+  font-weight:400;
   font-style:normal;
   font-display:swap;
 }
-/* Display headings: Futura caps (structural) with TAYA Maya cursive accents (.sc) */
+@font-face{
+  font-family:'Tuppence';
+  src:url('fonts/Tuppence-Variable.otf') format('opentype');
+  font-weight:300 500;
+  font-style:normal;
+  font-display:swap;
+}
+/* Brand type: TAY Amaya caps headlines, Tuppence Light lowercase accent words (.sc) */
 .tay,
 .hero-title,
 .panel-title,
@@ -123,9 +130,9 @@ async function saveInventoryDay(date, label){
 .inv-day-header,
 .admin-section-title,
 #page-manage h1,
-#page-admin h1{font-family:'Futura Neighborly','DM Sans',sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:.02em}
-/* Cursive accent words inside a headline — the Drops signature */
-.sc{font-family:'Caveat',cursive;text-transform:none;font-weight:600;letter-spacing:0;font-size:1.28em;line-height:.85;color:inherit}
+#page-admin h1{font-family:'TAY Amaya','DM Sans',sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:0}
+/* Lowercase accent words inside a headline — Tuppence Light, per brand guide */
+.sc{font-family:'Tuppence',Georgia,serif;text-transform:none;font-weight:300;letter-spacing:0;font-size:1.02em;line-height:1;color:inherit}
 
 /* ── TOKENS ─────────────────────────────────────────────────────────────── */
 :root{
@@ -463,7 +470,7 @@ textarea{resize:vertical;min-height:68px}
    with soft shadows — matching the gift-card checkout. Appended last so it wins. */
 .kicker,.step-num,.fl-main,.f-lbl,.confirm-eyebrow,.ci-service-hd,.inv-service-label,.metric-card span,.tag,.avail-pill{
   font-family:'Futura Neighborly','DM Sans',sans-serif}
-.btn{font-family:'Futura Neighborly','DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.05em;font-weight:400}
+.btn{font-family:'Futura Neighborly','DM Sans',sans-serif;text-transform:uppercase;letter-spacing:0;font-weight:400}
 .eyebrow-set .kicker,.kicker{letter-spacing:.16em}
 /* Panels: rounder, softer, warmer */
 .sbox{border-radius:22px;padding:22px;border-color:var(--border)}
@@ -477,14 +484,14 @@ textarea{resize:vertical;min-height:68px}
 .code-pill,.dup-flag,.tag,.avail-pill{border-radius:999px}
 input[type=text],input[type=email],input[type=tel],input[type=date],input[type=time],input[type=number],input[type=password],input:not([type]),textarea,select{border-color:var(--border-strong);border-radius:14px}
 input[type=text],input[type=email],input[type=tel],input[type=password],input:not([type]){border-radius:999px}
-/* Headings: clean Futura uppercase like the gift-card h1 — TAYAmaya was the casual
-   cursive accent (Caveat fallback) and read as wonky at heading sizes. */
+/* Headings: TAY Amaya caps per the brand guide. Lowercase accent words inside a
+   headline use Tuppence Light (.sc), not a script face. Tracking stays at 0%. */
 .tay,.hero-title,.panel-title,.confirm-title,.modal-title,.admin-lock-title,.sbox-title,
 .inv-day-header,.admin-section-title,#page-manage h1,#page-admin h1,.manage-content h1{
-  font-family:'Futura Neighborly','DM Sans',sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:.02em}
-.hero-title{letter-spacing:.01em;line-height:1.0}
-.panel-title,.confirm-title{letter-spacing:.015em;line-height:1.02}
-.manage-content h1,#page-manage h1{letter-spacing:.015em;line-height:1.04}
+  font-family:'TAY Amaya','DM Sans',sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:0}
+.hero-title{letter-spacing:0;line-height:1.0}
+.panel-title,.confirm-title{letter-spacing:0;line-height:1.02}
+.manage-content h1,#page-manage h1{letter-spacing:0;line-height:1.04}
 
 /* ── UNIFIED FLOW CARD — every step is the same bounded card, centered on screen;
    content scrolls inside when it's taller than the card (sleek + consistent). ── */
@@ -546,7 +553,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],input:no
       <div class="panel-top">
         <p class="kicker" style="color:var(--text3)">Welcome, neighbor</p>
         <h2 class="panel-title">Save <span class="sc">your</span> spot.</h2>
-        <p class="panel-copy">Pick the day, the size of your party, and a time that works — we'll save your seat.</p>
+        <p class="panel-copy">Pick the day, the size of your party, and a time that works. We'll save your seat.</p>
         
       </div>
       <div class="panel-body">
@@ -574,7 +581,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],input:no
         <div>
           <p class="kicker">VIP Preview Event</p>
           <h1 class="hero-title">We can't <span class="sc">wait</span><br>to serve you!</h1>
-          <p class="hero-note">Pick the day, the size of your party, and a time that works — we'll save your seat.</p>
+          <p class="hero-note">Pick the day, the size of your party, and a time that works. We'll save your seat.</p>
         </div>
         <div class="ed-stats" id="liveSummaryCard">
           <p class="kicker" style="margin-bottom:8px">Your selection</p>
@@ -586,7 +593,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],input:no
       <div class="panel-top">
         <p class="step-num">Step <span id="stepNum">1</span> of 4</p>
         <h2 class="panel-title" id="stepTitle">Choose your day.</h2>
-        <p class="panel-copy" id="stepCopy">Three days only — lunch or dinner, your call. Pick the one that fits your week.</p>
+        <p class="panel-copy" id="stepCopy">Three days only. Lunch or dinner, your call. Pick the one that fits your week.</p>
         <div class="progress-bars" id="progressBars"><span class="on"></span><span></span><span></span><span></span></div>
       </div>
       <div class="panel-body">
@@ -642,7 +649,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],input:no
       <div class="manage-photo"></div>
       <div class="manage-content">
         <p class="kicker" style="color:var(--text3)">Manage your reservation</p>
-        <h1 style="font-size:clamp(34px,4.2vw,54px);font-weight:600;letter-spacing:.02em;line-height:.98;margin-bottom:18px">Plans changed?<br>We've got <span class="sc">you</span>.</h1>
+        <h1 style="font-size:clamp(34px,4.2vw,54px);font-weight:400;letter-spacing:0;line-height:.98;margin-bottom:18px">Plans changed?<br>We've got <span class="sc">you</span>.</h1>
         <label style="display:block;margin-bottom:12px"><span class="f-lbl">Confirmation code</span><input id="manageCode" placeholder="NBRLY-XXXXXX" style="font-family:'DM Mono',monospace;letter-spacing:.06em"></label>
         <label style="display:block;margin-bottom:16px"><span class="f-lbl">Email address</span><input id="manageEmail" type="email" placeholder="you@example.com" onkeydown="if(event.key==='Enter')lookupReservation()"></label>
         <div class="btn-row">
@@ -729,7 +736,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],input:no
 <footer style="border-top:1px solid var(--border);background:var(--bg);padding:20px clamp(16px,3vw,40px)">
   <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
     <img src="assets/neighborly-wordmark-dark.png" alt="Neighborly" style="height:14px;width:auto;opacity:.85">
-    <span style="font-family:'Futura Neighborly',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:10px;color:var(--text3)">Studio City · Credit &amp; debit only</span>
+    <span style="font-family:'Futura Neighborly',sans-serif;text-transform:uppercase;letter-spacing:0;font-size:10px;color:var(--text3)">Studio City · Credit &amp; debit only</span>
     <span style="font-size:11px;color:var(--text3)">© Neighborly</span>
   </div>
 </footer>
@@ -1044,10 +1051,10 @@ function updateStepUI(){
   $('stepNum').textContent=booking.step;
   const titles=['Choose <span class="sc">your</span> day.','Choose <span class="sc">your</span> party size.','Choose <span class="sc">your</span> time.','Almost <span class="sc">there</span>.'];
   const copies=[
-    'Three days only — lunch or dinner, your call. Pick the one that fits your week.',
+    'Three days only. Lunch or dinner, your call. Pick the one that fits your week.',
     'How many will be joining you?',
     'Times shown are still open for your party.',
-    'Review and confirm — we\'ll hold your spot instantly.'
+    'Review and confirm. We\'ll hold your spot instantly.'
   ];
   $('stepTitle').innerHTML=titles[booking.step-1];
   $('stepCopy').textContent=copies[booking.step-1];
@@ -1114,7 +1121,7 @@ async function submitReservation(){
   if (API_URL) await sync.pull();
 
   const c=countsFor(booking.date,booking.party,booking.time);
-  if(c.available<1){ toast('That slot just filled — please choose another time.'); setStep(3,false); return; }
+  if(c.available<1){ toast('That slot just filled. Please choose another time.'); setStep(3,false); return; }
   const r={
     id:uid('res'), code:code(), status:'confirmed', checkedIn:false, checkedInAt:null,
     date:booking.date, time:booking.time, party:booking.party,
@@ -1128,7 +1135,7 @@ async function submitReservation(){
     const result = await sync.push('create_reservation', { reservation: r });
     if (!result || !result.ok) {
       if (result && result.error === 'slot_full') {
-        toast('That slot just filled — please choose another time.');
+        toast('That slot just filled. Please choose another time.');
         setStep(3,false);
         return;
       }
@@ -1561,13 +1568,13 @@ async function confirmModify(){
   // Verify slot still available (accounting for their own original spot)
   const c=countsFor(modCtx.date,modCtx.party,modCtx.time);
   const sameSlot=modCtx.date===r.date&&modCtx.party===r.party&&modCtx.time===r.time;
-  if(!sameSlot&&c.available<1){ toast('That slot just filled — pick another time.'); modCtx.step=3; renderModifyStep(); return; }
+  if(!sameSlot&&c.available<1){ toast('That slot just filled. Pick another time.'); modCtx.step=3; renderModifyStep(); return; }
   r.date=modCtx.date; r.party=modCtx.party; r.time=modCtx.time;
   r.status='confirmed'; r.updatedAt=new Date().toISOString();
   saveState();
   if (API_URL) {
     const result = await sync.push('modify_reservation', { id:r.id, date:r.date, party:r.party, time:r.time });
-    if (result && result.error === 'slot_full') { toast('That slot just filled — pick another time.'); modCtx.step=3; renderModifyStep(); return; }
+    if (result && result.error === 'slot_full') { toast('That slot just filled. Pick another time.'); modCtx.step=3; renderModifyStep(); return; }
   }
   await sendEmail('modification',r);
   closeModal();
