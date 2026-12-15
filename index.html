@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Neighborly Reservations</title>
-<link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/kallmeroth-netizen/MARKETINGHUB/main/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="https://raw.githubusercontent.com/kallmeroth-netizen/MARKETINGHUB/main/favicon-16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/kallmeroth-netizen/MARKETINGHUB/main/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/kallmeroth-netizen/MARKETINGHUB/main/icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontet.com/kallmeroth-netizen/MARKETINGHUB/main/icon-512.png">
-<link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/kallmeroth-netizen/MARKETINGHUB/main/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
 // ── INVENTORY GRID ────────────────────────────────────────────────────────────
@@ -149,7 +149,7 @@ main{}
 @keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 
 /* ── SHELL (2-panel) ─────────────────────────────────────────────────────── */
-.shell{width:min(1320px,100%);margin:0 auto;display:grid;grid-template-columns:.52fr .48fr;border:.5px solid var(--border-strong);border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 8px 40px rgba(0,0,0,.08);min-width:0;height:calc(100vh - 50px - 3rem);min-height:calc(100vh - 50px - 3rem)}
+.shell{width:min(1320px,100%);margin:0 auto;display:grid;grid-template-columns:.52fr .48fr;border:.5px solid var(--border-strong);border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 8px 40px rgba(0,0,0,.08);min-width:0;height:auto;min-height:clamp(500px,64vh,640px)}
 .editorial{position:relative;overflow:hidden;background:#1F2328;color:#fff;display:flex;flex-direction:column;justify-content:flex-start}
 .editorial::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,transparent 55%,rgba(0,0,0,.30));pointer-events:none;z-index:0}
 .ed-inner{position:relative;z-index:2}
@@ -405,7 +405,7 @@ textarea{resize:vertical;min-height:68px}
 #page-welcome .panel-body{flex:none;padding:0}
 
 #page-book .ed-bg{background:linear-gradient(160deg,rgba(26,25,22,.84),rgba(26,25,22,.46) 55%,rgba(26,25,22,.28)),url("images/02-pizza.jpg") center/cover no-repeat}#page-book.page{min-height:calc(100vh - 50px)}
-#page-book .shell{height:calc(100vh - 50px - 3rem);min-height:calc(100vh - 50px - 3rem)}
+#page-book .shell{height:auto;min-height:clamp(500px,64vh,640px)}
 #page-book .editorial{justify-content:flex-start}
 #page-book .ed-inner{flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px}
 
@@ -474,7 +474,9 @@ input[type=text],input[type=email],input[type=tel],input[type=password],input:no
 /* The TAY Amaya + Tuppence lockup stays on the left editorial hero only.
    The right-side booking/confirm/manage header is Futura PT Demi caps. */
 .panel-title,.confirm-title,#page-manage h1,.manage-content h1{
-  font-family:'Futura Neighborly','Futura PT','Futura',sans-serif;text-transform:uppercase;font-weight:400;line-height:1.05}
+  font-family:'Futura Neighborly','Futura PT','Futura',sans-serif;text-transform:uppercase;font-weight:400;line-height:1.08}
+.panel-title,#page-manage h1,.manage-content h1{font-size:clamp(23px,2.5vw,33px)}
+.confirm-title{font-size:clamp(28px,3.4vw,44px)}
 
 /* ── UNIFIED FLOW CARD, every step is the same bounded card, centered on screen;
    content scrolls inside when it's taller than the card (sleek + consistent). ── */
