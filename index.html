@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Neighborly Reservations</title>
-<link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/kallmeroth-netizen/MARKETINGHUB/main/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="https://raw.githubusercontent.com/kallmeroth-netizen/MARKETINGHUB/main/favicon-16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/kallmeroth-netizen/MARKETINGHUB/main/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/kallmeroth-netizen/MARKETINGHUB/main/icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontet.com/kallmeroth-netizen/MARKETINGHUB/main/icon-512.png">
-<link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/kallmeroth-netizen/MARKETINGHUB/main/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
 // ── INVENTORY GRID ────────────────────────────────────────────────────────────
@@ -149,7 +149,7 @@ main{}
 @keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 
 /* ── SHELL (2-panel) ─────────────────────────────────────────────────────── */
-.shell{width:min(1320px,100%);margin:0 auto;display:grid;grid-template-columns:.52fr .48fr;border:.5px solid var(--border-strong);border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 8px 40px rgba(0,0,0,.08);min-width:0;height:calc(100vh - 50px - 3rem);min-height:calc(100vh - 50px - 3rem)}
+.shell{width:min(1320px,100%);margin:0 auto;display:grid;grid-template-columns:.52fr .48fr;border:.5px solid var(--border-strong);border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 8px 40px rgba(0,0,0,.08);min-width:0;height:auto;min-height:clamp(500px,64vh,640px)}
 .editorial{position:relative;overflow:hidden;background:#1F2328;color:#fff;display:flex;flex-direction:column;justify-content:flex-start}
 .editorial::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,transparent 55%,rgba(0,0,0,.30));pointer-events:none;z-index:0}
 .ed-inner{position:relative;z-index:2}
@@ -405,7 +405,7 @@ textarea{resize:vertical;min-height:68px}
 #page-welcome .panel-body{flex:none;padding:0}
 
 #page-book .ed-bg{background:linear-gradient(160deg,rgba(26,25,22,.84),rgba(26,25,22,.46) 55%,rgba(26,25,22,.28)),url("images/02-pizza.jpg") center/cover no-repeat}#page-book.page{min-height:calc(100vh - 50px)}
-#page-book .shell{height:calc(100vh - 50px - 3rem);min-height:calc(100vh - 50px - 3rem)}
+#page-book .shell{height:auto;min-height:clamp(500px,64vh,640px)}
 #page-book .editorial{justify-content:flex-start}
 #page-book .ed-inner{flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px}
 
@@ -471,6 +471,12 @@ input[type=text],input[type=email],input[type=tel],input[type=password],input:no
 .hero-title{letter-spacing:0;line-height:1.0}
 .panel-title,.confirm-title{letter-spacing:0;line-height:1.02}
 .manage-content h1,#page-manage h1{letter-spacing:0;line-height:1.04}
+/* The TAY Amaya + Tuppence lockup stays on the left editorial hero only.
+   The right-side booking/confirm/manage header is Futura PT Demi caps. */
+.panel-title,.confirm-title,#page-manage h1,.manage-content h1{
+  font-family:'Futura Neighborly','Futura PT','Futura',sans-serif;text-transform:uppercase;font-weight:400;line-height:1.08}
+.panel-title,#page-manage h1,.manage-content h1{font-size:clamp(23px,2.5vw,33px)}
+.confirm-title{font-size:clamp(28px,3.4vw,44px)}
 
 /* ── UNIFIED FLOW CARD, every step is the same bounded card, centered on screen;
    content scrolls inside when it's taller than the card (sleek + consistent). ── */
@@ -531,7 +537,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],input:no
     <div class="booking-panel">
       <div class="panel-top">
         <p class="kicker" style="color:var(--text3)">Welcome, neighbor</p>
-        <h2 class="panel-title"><span class="pre">Save your</span>Spot.</h2>
+        <h2 class="panel-title">Save your spot.</h2>
         <p class="panel-copy">Pick the day, the size of your party, and a time that works. We’ll save your seat.</p>
         
       </div>
@@ -571,7 +577,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],input:no
     <div class="booking-panel">
       <div class="panel-top">
         <p class="step-num">Step <span id="stepNum">1</span> of 4</p>
-        <h2 class="panel-title" id="stepTitle"><span class="pre">Choose your</span>Day.</h2>
+        <h2 class="panel-title" id="stepTitle">Choose your day.</h2>
         <p class="panel-copy" id="stepCopy">Three days only. Lunch or dinner, your call. Pick the one that fits your week.</p>
         <div class="progress-bars" id="progressBars"><span class="on"></span><span></span><span></span><span></span></div>
       </div>
@@ -628,7 +634,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],input:no
       <div class="manage-photo"></div>
       <div class="manage-content">
         <p class="kicker" style="color:var(--text3)">Manage your reservation</p>
-        <h1 class="panel-title" style="font-size:clamp(34px,4.2vw,54px);font-weight:400;letter-spacing:0;line-height:.98;margin-bottom:18px"><span class="pre">Plans changed?</span>We’ve got you.</h1>
+        <h1 class="panel-title" style="font-size:clamp(34px,4.2vw,54px);font-weight:400;letter-spacing:0;line-height:.98;margin-bottom:18px">Plans changed? We’ve got you.</h1>
         <label style="display:block;margin-bottom:12px"><span class="f-lbl">Confirmation code</span><input id="manageCode" placeholder="NBRLY-XXXXXX" style="font-family:'Receipt Mono',ui-monospace,Menlo,monospace;letter-spacing:0;margin-bottom:16px"><span class="f-lbl">Email address</span><input id="manageEmail" type="email" placeholder="you@example.com" onkeydown="if(event.key==='Enter')lookupReservation()"></label>
         <div class="btn-row">
           <button class="btn primary" onclick="lookupReservation()">Look up reservation</button>
@@ -1027,7 +1033,7 @@ function updateStepUI(){
   document.querySelectorAll('#page-book .choice-grid').forEach(g=>g.classList.remove('locking'));
   document.querySelectorAll('.step').forEach(el=>el.classList.toggle('active',Number(el.dataset.step)===booking.step));
   $('stepNum').textContent=booking.step;
-  const titles=['<span class="pre">Choose your</span>Day.','<span class="pre">Choose your</span>Party.','<span class="pre">Pick a</span>Time.','<span class="pre">Almost</span>There.'];
+  const titles=['Choose your day.','Choose your party.','Pick a time.','Almost there.'];
   const copies=[
     'Three days only. Lunch or dinner, your call. Pick the one that fits your week.',
     'How many will be joining you?',
@@ -1189,10 +1195,10 @@ async function sendEmail(type,r){
 // ── CONFIRMATION PAGE ─────────────────────────────────────────────────────────
 function renderConfirmation(id){
   const r=state.reservations.find(x=>x.id===id||x.code===id);
-  if(!r){ $('confirmContent').innerHTML=`<div class="confirm-eyebrow" style="color:var(--od)">Not found</div><div class="confirm-title"><span class="pre">We couldn’t find</span>That reservation.</div><div class="btn-row"><button class="btn primary" onclick="go('book')">Book a table</button></div>`; return; }
+  if(!r){ $('confirmContent').innerHTML=`<div class="confirm-eyebrow" style="color:var(--od)">Not found</div><div class="confirm-title">We couldn’t find that reservation.</div><div class="btn-row"><button class="btn primary" onclick="go('book')">Book a table</button></div>`; return; }
   $('confirmContent').innerHTML=`
     <div class="confirm-eyebrow">Reservation confirmed</div>
-    <div class="confirm-title"><span class="pre">We saved</span>Your seat.</div>
+    <div class="confirm-title">We saved your seat.</div>
     <p style="font-size:13.5px;color:var(--text2);line-height:1.6">A confirmation email has been ${emailConnected()?'sent':'logged'} for <strong>${esc(r.email)}</strong>. Save your code to manage this reservation.</p>
     <div class="code-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>${esc(r.code)}</div>
     <div class="sbox">
